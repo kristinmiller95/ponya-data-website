@@ -2,22 +2,20 @@ import { useState } from "react";
 import "./App.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import USPs from "./components/USPs";
+import RegistrationForm from "./components/RegistrationForm";
+import Footer from "./components/Footer";
 
 function App() {
 	return (
 		<div className="App">
-			{/* 1. The Navigation Bar */}
 			<Navbar />
-
-			{/* 2. The Hero Section */}
 			<main>
 				<Hero />
+				<USPs />
+				<RegistrationForm />
 			</main>
-
-			{/* 3. Future Sections (About, Form, Footer) will go here */}
-			<section id="about" style={{ padding: "80px 5%", textAlign: "center" }}>
-				{/* We will build this next! */}
-			</section>
+			<Footer />
 		</div>
 	);
 }

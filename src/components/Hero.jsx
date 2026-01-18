@@ -20,7 +20,9 @@ const Hero = () => {
 
 				{/* Button - using your primary brand blue */}
 				<div style={ctaContainer}>
-					<button style={ctaButtonStyle}>Register your interest</button>
+					<a href="#register" style={{ textDecoration: "none" }}>
+						<button style={ctaButtonStyle}>Register your interest</button>
+					</a>{" "}
 				</div>
 			</div>
 		</section>
@@ -36,11 +38,6 @@ const heroSectionStyle = {
 	flexDirection: "column",
 	justifyContent: "center",
 	alignItems: "center",
-	/* Gradient Flow: 
-     Starts White (to match Nav) 
-     -> Accent Blue (B8E3E9) 
-     -> Fades into your Primary (222669) at the very bottom 
-  */
 	background: `linear-gradient(
     45deg, 
     var(--white) 10%, 
@@ -75,7 +72,7 @@ const headlineStyle = {
 };
 
 const bodyTextStyle = {
-	fontFamily: "var(--font-main)", // Stack Sans
+	fontFamily: "var(--font-sans)",
 	fontSize: "1.25rem",
 	fontWeight: "300",
 	color: "var(--deep-black)",
