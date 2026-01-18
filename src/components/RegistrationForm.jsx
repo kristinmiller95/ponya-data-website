@@ -49,7 +49,7 @@ const RegistrationForm = () => {
 	if (status === "success") {
 		return (
 			<section style={sectionWrapper}>
-				<div style={glassBoxStyle}>
+				<div style={solidBoxStyle}>
 					<h2
 						style={{ fontFamily: "var(--font-main)", color: "var(--primary)" }}
 					>
@@ -65,135 +65,138 @@ const RegistrationForm = () => {
 
 	return (
 		<section id="register" style={sectionWrapper}>
-			<div style={glassBoxStyle}>
-				<h2 style={headingStyle}>Contact our team</h2>
-				<p style={subheadingStyle}>
-					Please leave your details and we'll be in contact shortly.
-				</p>
+			<div style={contentAligner}>
+				{/* 1. HEADINGS MOVED OUTSIDE THE BOX */}
+				<div style={textHeaderStyle}>
+					<h2 style={headingStyle}>Contact our team</h2>
+					<p style={subheadingStyle}>
+						Please leave your details and we'll be in contact shortly.
+					</p>
+				</div>
 
-				<form onSubmit={handleSubmit} style={formStyle}>
-					{/* Row 1: Name */}
-					<div style={gridRow}>
+				{/* 2. SOLID WHITE FORM CONTAINER */}
+				<div style={solidBoxStyle}>
+					<form onSubmit={handleSubmit} style={formStyle}>
+						<div style={gridRow}>
+							<input
+								type="text"
+								placeholder="First Name *"
+								required
+								style={inputStyle}
+								value={formData.firstName}
+								onChange={(e) =>
+									setFormData({ ...formData, firstName: e.target.value })
+								}
+							/>
+							<input
+								type="text"
+								placeholder="Last Name *"
+								required
+								style={inputStyle}
+								value={formData.lastName}
+								onChange={(e) =>
+									setFormData({ ...formData, lastName: e.target.value })
+								}
+							/>
+						</div>
+
+						<input
+							type="email"
+							placeholder="Email Address *"
+							required
+							style={inputStyle}
+							value={formData.email}
+							onChange={(e) =>
+								setFormData({ ...formData, email: e.target.value })
+							}
+						/>
+
+						<input
+							type="tel"
+							placeholder="Contact Number (incl. Country Code) *"
+							required
+							style={inputStyle}
+							value={formData.contactNumber}
+							onChange={(e) =>
+								setFormData({ ...formData, contactNumber: e.target.value })
+							}
+						/>
+
 						<input
 							type="text"
-							placeholder="First Name *"
+							placeholder="Country *"
 							required
 							style={inputStyle}
-							value={formData.firstName}
+							value={formData.country}
 							onChange={(e) =>
-								setFormData({ ...formData, firstName: e.target.value })
+								setFormData({ ...formData, country: e.target.value })
 							}
 						/>
-						<input
-							type="text"
-							placeholder="Last Name *"
-							required
-							style={inputStyle}
-							value={formData.lastName}
-							onChange={(e) =>
-								setFormData({ ...formData, lastName: e.target.value })
-							}
-						/>
-					</div>
 
-					{/* Row 2: Email */}
-					<input
-						type="email"
-						placeholder="Email Address *"
-						required
-						style={inputStyle}
-						value={formData.email}
-						onChange={(e) =>
-							setFormData({ ...formData, email: e.target.value })
-						}
-					/>
+						<div style={gridRow}>
+							<select
+								required
+								style={inputStyle}
+								value={formData.orgType}
+								onChange={(e) =>
+									setFormData({ ...formData, orgType: e.target.value })
+								}
+							>
+								<option value="">Organisation Type *</option>
+								<option value="hospital">Hospital</option>
+								<option value="clinic">Clinic</option>
+								<option value="private-practice">Private Practice</option>
+							</select>
 
-					{/* Row 3: Phone */}
-					<input
-						type="tel"
-						placeholder="Contact Number (incl. Country Code) *"
-						required
-						style={inputStyle}
-						value={formData.contactNumber}
-						onChange={(e) =>
-							setFormData({ ...formData, contactNumber: e.target.value })
-						}
-					/>
+							<select
+								required
+								style={inputStyle}
+								value={formData.orgSize}
+								onChange={(e) =>
+									setFormData({ ...formData, orgSize: e.target.value })
+								}
+							>
+								<option value="">Organisation Size *</option>
+								<option value="1-10">1-10 employees</option>
+								<option value="11-50">11-50 employees</option>
+								<option value="51-200">51-200 employees</option>
+								<option value="201+">201+ employees</option>
+							</select>
+						</div>
 
-					{/* Row 4: Country */}
-					<input
-						type="text"
-						placeholder="Country *"
-						required
-						style={inputStyle}
-						value={formData.country}
-						onChange={(e) =>
-							setFormData({ ...formData, country: e.target.value })
-						}
-					/>
+						<label style={consentContainer}>
+							<input
+								type="checkbox"
+								required
+								checked={consent}
+								onChange={(e) => setConsent(e.target.checked)}
+								style={checkboxStyle}
+							/>
+							<span style={consentTextStyle}>
+								*By supplying my contact information, I authorise Ponya Data to
+								contact me with communications about Ponya Data's products and
+								services.
+							</span>
+						</label>
 
-					{/* Row 5: Dropdowns */}
-					<div style={gridRow}>
-						<select
-							required
-							style={inputStyle}
-							value={formData.orgType}
-							onChange={(e) =>
-								setFormData({ ...formData, orgType: e.target.value })
-							}
+						<button
+							type="submit"
+							disabled={status === "loading"}
+							style={buttonStyle}
 						>
-							<option value="">Organisation Type *</option>
-							<option value="hospital">Hospital</option>
-							<option value="clinic">Clinic</option>
-							<option value="private-practice">Private Practice</option>
-						</select>
+							{status === "loading" ? "Submitting..." : "Submit"}
+						</button>
 
-						<select
-							required
-							style={inputStyle}
-							value={formData.orgSize}
-							onChange={(e) =>
-								setFormData({ ...formData, orgSize: e.target.value })
-							}
-						>
-							<option value="">Organisation Size *</option>
-							<option value="1-10">1-10 employees</option>
-							<option value="11-50">11-50 employees</option>
-							<option value="51-200">51-200 employees</option>
-							<option value="201+">201+ employees</option>
-						</select>
-					</div>
-
-					{/* Consent */}
-					<label style={consentContainer}>
-						<input
-							type="checkbox"
-							required
-							checked={consent}
-							onChange={(e) => setConsent(e.target.checked)}
-							style={checkboxStyle}
-						/>
-						<span style={consentTextStyle}>
-							*By supplying my contact information, I authorise Ponya Data to
-							contact me with communications about Ponya Data's products and
-							services.
-						</span>
-					</label>
-
-					<button
-						type="submit"
-						disabled={status === "loading"}
-						style={buttonStyle}
-					>
-						{status === "loading" ? "Submitting..." : "Submit"}
-					</button>
-
-					{status === "error" && (
-						<p style={{ color: "red", marginTop: "1rem", fontSize: "0.9rem" }}>
-							Something went wrong. Please check your connection and try again.
-						</p>
-					)}
-				</form>
+						{status === "error" && (
+							<p
+								style={{ color: "red", marginTop: "1rem", fontSize: "0.9rem" }}
+							>
+								Something went wrong. Please check your connection and try
+								again.
+							</p>
+						)}
+					</form>
+				</div>
 			</div>
 		</section>
 	);
@@ -202,24 +205,32 @@ const RegistrationForm = () => {
 // --- STYLES ---
 const sectionWrapper = {
 	padding: "100px 5%",
-	backgroundColor: "var(--off-white)",
+	backgroundColor: "var(--white)",
 	display: "flex",
 	justifyContent: "center",
 	minHeight: "100vh",
 };
 
-const glassBoxStyle = {
+const contentAligner = {
 	width: "100%",
 	maxWidth: "700px",
-	padding: "3.5rem",
-	backgroundColor: "rgba(255, 255, 255, 0.4)",
-	backdropFilter: "blur(15px)",
-	WebkitBackdropFilter: "blur(15px)",
-	borderRadius: "24px",
-	border: "1px solid rgba(255, 255, 255, 0.7)",
-	boxShadow: "0 10px 40px rgba(0,0,0,0.04)",
+	display: "flex",
+	flexDirection: "column",
+	alignItems: "center",
+};
+
+const textHeaderStyle = {
 	textAlign: "center",
-	alignSelf: "center",
+	marginBottom: "3rem",
+};
+
+const solidBoxStyle = {
+	width: "100%",
+	padding: "3.5rem",
+	backgroundColor: "white", // Solid white form box
+	borderRadius: "24px",
+	boxShadow: "0 20px 50px rgba(0,0,0,0.03)", // Very subtle shadow
+	textAlign: "center",
 };
 
 const gridRow = {
@@ -232,32 +243,32 @@ const formStyle = {
 	display: "flex",
 	flexDirection: "column",
 	gap: "1.2rem",
-	marginTop: "2rem",
 };
 
 const inputStyle = {
 	padding: "1rem",
 	borderRadius: "10px",
-	border: "1px solid rgba(0,0,0,0.1)",
+	border: "1px solid rgba(0,0,0,0.08)",
 	fontFamily: "var(--font-sans)",
 	fontSize: "0.95rem",
-	backgroundColor: "rgba(255,255,255,0.8)",
+	backgroundColor: "var(--white)",
 	outline: "none",
 };
 
 const headingStyle = {
-	fontFamily: "var(--font-sans)",
+	fontFamily: "var(--font-main)",
 	fontWeight: "500",
-	fontSize: "2.5rem",
+	fontSize: "clamp(2rem, 5vw, 2.8rem)",
 	color: "var(--deep-black)",
 	margin: 0,
 };
 
 const subheadingStyle = {
-	fontFamily: "var(--font-main)",
+	fontFamily: "var(--font-sans)",
 	color: "var(--text-gray)",
-	fontSize: "0.9rem",
-	marginTop: "0.5rem",
+	fontSize: "1rem",
+	marginTop: "0.8rem",
+	fontWeight: "300",
 };
 
 const consentContainer = {
@@ -271,7 +282,7 @@ const consentContainer = {
 const checkboxStyle = { marginTop: "4px", accentColor: "var(--primary)" };
 
 const consentTextStyle = {
-	fontFamily: "var(--font-main)",
+	fontFamily: "var(--font-sans)",
 	fontSize: "0.8rem",
 	color: "var(--text-gray)",
 	lineHeight: "1.5",
@@ -284,10 +295,10 @@ const buttonStyle = {
 	padding: "1.2rem 2.5rem",
 	fontFamily: "var(--font-main)",
 	fontSize: "1.1rem",
-	fontWeight: "300",
+	fontWeight: "500",
 	borderRadius: "10px",
 	cursor: "pointer",
-	transition: "transform 0.2s ease",
+	marginTop: "1rem",
 };
 
 export default RegistrationForm;
