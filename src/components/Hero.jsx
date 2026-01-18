@@ -1,28 +1,37 @@
+import React from "react";
+
 const Hero = () => {
 	return (
 		<section style={heroSectionStyle}>
-			<div style={heroContentStyle}>
-				{/* Eyebrow in Fragment Mono */}
-				<p style={eyebrowStyle}>LOREM IPSUM DOLOR SIT AMET</p>
+			{/* Background Mesh Elements */}
+			<div style={meshGradientStyle}></div>
+			<div style={blobStyle}></div>
 
-				{/* Headline in Lora (Serif) */}
-				<h1 style={headlineStyle}>
-					Lorem ipsum dolor.
-					<br />
-					Sit amet adipiscing.
-				</h1>
+			<div style={heroGridStyle}>
+				{/* Left Column: Text & CTA */}
+				<div style={textContainerStyle}>
+					<p style={eyebrowStyle}>LOREM IPSUM DOLOR SIT AMET</p>
 
-				{/* Body in Stack Sans */}
-				<p style={bodyTextStyle}>
-					Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
-					faucibus ex sapien vitae pellentesque.
-				</p>
+					<h1 style={headlineStyle}>
+						Lorem ipsum dolor. <br />
+						it amet adipiscing.
+					</h1>
 
-				{/* Button - using your primary brand blue */}
-				<div style={ctaContainer}>
-					<a href="#register" style={{ textDecoration: "none" }}>
-						<button style={ctaButtonStyle}>Register your interest</button>
-					</a>{" "}
+					<p style={bodyTextStyle}>
+						Lorem ipsum dolor sit amet consectetur adipiscing elit. Quisque
+						faucibus ex sapien vitae pellentesque.
+					</p>
+
+					<div style={ctaContainer}>
+						<a href="#register" style={{ textDecoration: "none" }}>
+							<button style={ctaButtonStyle}>Register your interest</button>
+						</a>
+					</div>
+				</div>
+
+				{/* Right Column: Empty spacer to maintain layout balance */}
+				<div style={visualContainerStyle}>
+					{/* Future visual elements can be added here */}
 				</div>
 			</div>
 		</section>
@@ -33,39 +42,68 @@ const Hero = () => {
 
 const heroSectionStyle = {
 	width: "100%",
-	minHeight: "85vh",
+	minHeight: "90vh",
 	display: "flex",
-	flexDirection: "column",
-	justifyContent: "center",
 	alignItems: "center",
-	background: `linear-gradient(
-    45deg, 
-    var(--white) 10%, 
-    var(--accent-blue) 30%, 
-    var(--primary) 85%
-  )`,
-	padding: "0 5%",
-	textAlign: "center",
+	justifyContent: "center",
+	backgroundColor: "var(--white)",
+	padding: "0 8%",
+	position: "relative",
+	overflow: "hidden",
 };
 
-const heroContentStyle = {
-	maxWidth: "800px",
+const meshGradientStyle = {
+	position: "absolute",
+	top: 0,
+	left: 0,
+	right: 0,
+	bottom: 0,
+	background: `radial-gradient(at 0% 100%, var(--primary) 0%, transparent 60%),
+        radial-gradient(at 100% 0%, var(--primary) 0%, transparent 70%),
+        radial-gradient(at 50% 50%, var(--accent-blue) 0%, transparent 80%),
+        radial-gradient(at 80% 20%, #e0f2fe 0%, transparent 30%)`,
+	opacity: 0.9, // Kept higher opacity for the primary blue intensity
+	zIndex: 1,
 };
+
+const blobStyle = {
+	position: "absolute",
+	width: "1000px",
+	height: "800px",
+	background: "var(--accent-blue)",
+	filter: "blur(120px)",
+	top: "10%",
+	right: "-10%",
+	borderRadius: "50%",
+	opacity: 0.4,
+	zIndex: 1,
+};
+
+const heroGridStyle = {
+	maxWidth: "1200px",
+	width: "100%",
+	display: "grid",
+	gridTemplateColumns: "1.2fr 0.8fr",
+	gap: "2rem",
+	alignItems: "center",
+	zIndex: 2,
+};
+
+const textContainerStyle = { textAlign: "left" };
 
 const eyebrowStyle = {
 	fontFamily: "var(--font-mono)",
 	color: "var(--deep-black)",
-	fontSize: "0.85rem",
-	letterSpacing: "0.15em",
+	fontSize: "0.8rem",
+	letterSpacing: "0.2em",
 	marginBottom: "1.5rem",
-	textTransform: "uppercase",
 };
 
 const headlineStyle = {
-	fontFamily: "var(--font-sans)",
-	fontSize: "clamp(3rem, 8vw, 5rem)", // Adjusts based on screen size
+	fontFamily: "var(--font-main)",
+	fontSize: "clamp(3rem, 6vw, 4.8rem)",
 	color: "var(--deep-black)",
-	lineHeight: "1",
+	lineHeight: "1.1",
 	fontWeight: "500",
 	margin: "0",
 	letterSpacing: "-0.02em",
@@ -73,31 +111,34 @@ const headlineStyle = {
 
 const bodyTextStyle = {
 	fontFamily: "var(--font-sans)",
-	fontSize: "1.25rem",
+	fontSize: "1.2rem",
 	fontWeight: "300",
 	color: "var(--deep-black)",
-	lineHeight: "1.4",
+	lineHeight: "1.5",
 	marginTop: "2rem",
-	maxWidth: "600px",
-	marginLeft: "auto",
-	marginRight: "auto",
+	maxWidth: "550px",
 };
 
-const ctaContainer = {
-	marginTop: "3.5rem",
-};
+const ctaContainer = { marginTop: "3.5rem" };
 
 const ctaButtonStyle = {
 	backgroundColor: "var(--deep-black)",
 	color: "var(--white)",
 	border: "none",
-	padding: "1.2rem 2.5rem",
-	fontFamily: "var(--font-main)",
-	fontSize: "1.1rem",
-	fontWeight: "300",
-	borderRadius: "10px",
+	padding: "1.1rem 2.5rem",
+	fontFamily: "var(--font-sans)",
+	fontSize: "1rem",
+	fontWeight: "500",
+	borderRadius: "12px",
 	cursor: "pointer",
-	transition: "transform 0.2s ease",
+	boxShadow: "0 10px 20px rgba(0,0,0,0.1)",
+};
+
+const visualContainerStyle = {
+	display: "flex",
+	flexDirection: "column",
+	alignItems: "center",
+	minHeight: "400px",
 };
 
 export default Hero;

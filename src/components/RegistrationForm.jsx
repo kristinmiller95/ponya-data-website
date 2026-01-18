@@ -202,7 +202,7 @@ const RegistrationForm = () => {
 // --- STYLES ---
 const sectionWrapper = {
 	padding: "100px 5%",
-	backgroundColor: "var(--white)",
+	backgroundColor: "var(--off-white)",
 	display: "flex",
 	justifyContent: "center",
 	minHeight: "100vh",
