@@ -50,8 +50,8 @@ const Navbar = () => {
 					About
 				</a>
 				<a
-					href="#contact"
-					onClick={(e) => scrollToSection(e, "contact")}
+					href="#register"
+					onClick={(e) => scrollToSection(e, "register")}
 					style={linkItemStyle}
 				>
 					Contact Us

@@ -5,7 +5,11 @@ const Footer = () => {
 		<footer style={footerStyle}>
 			<div style={contentStyle}>
 				<div style={brandBlock}>
-					<h3 style={logoStyle}>PonyaData</h3>
+					{/* Sans font, Uppercase, with Trademark */}
+					<h3 style={logoStyle}>
+						PONYA DATA<span style={tmStyle}>™</span>
+					</h3>
+					{/* Main font for slogan */}
 					<p style={taglineStyle}>
 						Transforming scattered data into clear insights.
 					</p>
@@ -20,10 +24,12 @@ const Footer = () => {
 	);
 };
 
+// --- STYLES ---
+
 const footerStyle = {
-	backgroundColor: "var(--deep-black)",
-	color: "var(--off-white)",
-	padding: "60px 5% 40px 5%",
+	backgroundColor: "var(--primary)",
+	color: "var(--white)",
+	padding: "80px 5% 40px 5%",
 	marginTop: "auto",
 };
 
@@ -34,19 +40,30 @@ const contentStyle = {
 	justifyContent: "space-between",
 	alignItems: "flex-end",
 	flexWrap: "wrap",
-	gap: "2rem",
+	gap: "2.5rem",
 };
 
 const logoStyle = {
-	fontFamily: "var(--font-main)",
-	fontSize: "1.5rem",
-	marginBottom: "0.5rem",
+	fontFamily: "var(--font-sans)",
+	fontSize: "2rem",
+	fontWeight: "500",
+	margin: 0,
+	display: "flex",
+	alignItems: "flex-start",
+};
+
+const tmStyle = {
+	fontSize: "1rem",
+	verticalAlign: "top",
+	marginLeft: "1px",
 };
 
 const taglineStyle = {
-	fontFamily: "var(--font-serif)",
+	fontFamily: "var(--font-main)",
 	fontSize: "0.9rem",
-	opacity: 0.7,
+	marginTop: "1rem",
+	fontWeight: "300",
+	opacity: 0.9,
 };
 
 const metaStyle = {
@@ -58,9 +75,9 @@ const metaStyle = {
 
 const monoStyle = {
 	fontFamily: "var(--font-mono)",
-	fontSize: "0.75rem",
-	letterSpacing: "0.1em",
-	opacity: 0.5,
+	fontSize: "0.7rem",
+	letterSpacing: "0.15em",
+	opacity: 0.7,
 };
 
 const brandBlock = {
